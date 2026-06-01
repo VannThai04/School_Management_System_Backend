@@ -3,9 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\Teachers;
+use Dotenv\Validator as DotenvValidator;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Psy\Readline\Hoa\_ProtocolException;
-use Validator;
 class TeachersController extends Controller
 {
     /**

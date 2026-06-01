@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Teacher_subjects;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Psy\Readline\Hoa\_ProtocolException;
-use Validator;
 class TeacherSubjectsController extends Controller
 {
     /**

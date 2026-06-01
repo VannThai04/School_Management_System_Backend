@@ -36,7 +36,7 @@ class SectionsController extends Controller
     {
            $validate = Validator::make($request->all(), [
             'class_id' => 'required|exists:classes,id',
-            'section_name' => 'required|string|max:255',
+            'section_name' => 'required|in:A,B,C,D|max:255',
         ]);
         if($validate->fails()){
             return response()->json([
@@ -96,7 +96,7 @@ class SectionsController extends Controller
         }
         $validate = Validator::make($request->all(), [
             'class_id' => 'required|exists:classes,id',
-            'section_name' => 'required|string|max:255',
+            'section_name' => 'required|in:A,B,C,D|max:255',
         ]);
         if($validate->fails()){
             return response()->json([

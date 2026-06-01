@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Subjects;
 use Illuminate\Http\Request;
-use Validator;
+use Illuminate\Support\Facades\Validator;
 
 class SubjectsController extends Controller
 {
@@ -35,7 +35,7 @@ class SubjectsController extends Controller
     public function store(Request $request)
     {
         $validate = Validator::make($request->all() , [
-            'subject_name'=>'required|string',
+            'subject_name'=>'required|in:khmer,mathematics,chemistry,physics,biology,history,geography,moral,english',
         ]);
         if($validate->fails()){
             return response()->json([
@@ -78,7 +78,7 @@ class SubjectsController extends Controller
     public function update(Request $request, Subjects $subjects)
     {
         $validate = Validator::make($request->all() , [
-            'subject_name'=>'required|string',
+            'subject_name'=>'required|in:khmer,mathematics,chemistry,physics,biology,history,geography,moral,english',
         ]);
         if($validate->fails()){
             return response()->json([

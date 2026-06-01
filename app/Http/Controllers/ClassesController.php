@@ -22,20 +22,12 @@ class ClassesController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
         $validate = Validator::make($request->all() , [
-            'class_name'=>'required|string|unique:classes,class_name'
+            'class_name' => 'required|in:G101,G102,G103,G104,G105,G106,G107,G108,G109,G110|unique:classes,class_name'
         ]);
         if($validate->fails()){
             return response()->json([
@@ -95,7 +87,7 @@ class ClassesController extends Controller
         ], 404);
        } 
        $validate = Validator::make($request->all() , [
-        'class_name'=>'required|string|unique:classes,class_name,'.$id
+        'class_name' => 'required|in:G101,G102,G103,G104,G105,G106,G107,G108,G109,G110|unique:classes,class_name,' . $id
        ]);
          if($validate->fails()){
           return response()->json([

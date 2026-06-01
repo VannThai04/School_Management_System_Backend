@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Teacher_attendance;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Psy\Readline\Hoa\_ProtocolException;
-use Validator;
 class TeacherAttendanceController extends Controller
 {
     /**
@@ -37,7 +37,7 @@ class TeacherAttendanceController extends Controller
         $validate = Validator::make($request->all() ,[
             'teacher_id'=>'required|integer',
             'date'=>'required|date',
-            'status'=>'required|string',
+            'status'=>'required|in:present,absent,late',
         ]);
 
         if($validate->fails()){
@@ -78,13 +78,13 @@ class TeacherAttendanceController extends Controller
         $validate = Validator::make($request->all() , [
             'teacher_id'=>'required|interger|exists:techers,id',
             'date'=>'required|date',
-            'status'=>'required|string',
+            'status'=>'required|in:present,absent,late',
         ]);
         if($validate->fails()){
             return response()->json([
                 'status'=>false,
                 'messsage'=>'Validation errors',
-                'errors'=>$validate->errors()             ],422);
+                'errors'=>$validate->errors()],422);
         }
         $Teacher_attendance = Teacher_attendance::findOrFail($id);
         $Teacher_attendance->update($validate->validated());

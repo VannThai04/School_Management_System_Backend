@@ -79,7 +79,7 @@ class StudentAttendanceController extends Controller
     {
         $validate = Validator::make($request->all() , [
             'student_id' => 'sometimes|required|exists:students,id',
-            'date' => 'sometimes|required|date',
+            'date' => 'required|date',
             'status' => 'sometimes|required|in:present,absent,late',
         ]);
         

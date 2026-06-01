@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Teacher_salaries;
 use Illuminate\Http\Request;
-use Validator;
+use Illuminate\Support\Facades\Validator;
 class TeacherSalariesController extends Controller
 {
     /**
@@ -38,7 +38,7 @@ class TeacherSalariesController extends Controller
             'amount'=>'required|numeric',
             'payment_date'=>'required|date',
             'payment_method'=>'required|string',
-            'status'=>'required|string',
+            'status'=>'required|in:paid,pending',
             'notes'=>'nullable|string',
         ]);
         if($validate->fails()){
@@ -87,7 +87,7 @@ class TeacherSalariesController extends Controller
             'amount'=>'required|numeric',
             'payment_date'=>'required|date',
             'payment_method'=>'required|string',
-            'status'=>'required|string',
+            'status'=>'required|in:paid,pending',
             'notes'=>'nullable|string',
         ]);
         if($validate->fails()){

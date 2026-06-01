@@ -134,5 +134,6 @@ Route::controller(Usercontroller::class)->group(function(){
     Route::delete('/user/{id}' , 'destroy')->name('user.destroy');
 });
 
+// Auth (Middleware and Sanctum)
 Route::post('/register', [AuthController::class, 'register'])->name('register.post');
 Route::post('/login',  [AuthController::class, 'login'])->name('login.post');
