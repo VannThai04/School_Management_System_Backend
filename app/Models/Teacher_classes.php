@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Teacher_classes extends Model
 {
-    protected $fillable = ['teacher_id','subject_id'];
+    protected $fillable = ['teacher_id','class_id'];
     public function teacher()
         {
             return $this->belongsTo(Teachers::class, 'teacher_id');
