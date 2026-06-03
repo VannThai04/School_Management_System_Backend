@@ -54,9 +54,9 @@ class SubjectsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Subjects $subjects)
+    public function show(Subjects $subjects , $id)
     {
-        $subject = Subjects::findOrFail($subjects->id);
+        $subject = Subjects::findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'Subject retrieved successfully',
@@ -97,8 +97,9 @@ class SubjectsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Subjects $subjects)
+    public function destroy(Subjects $subjects , $id)
     {
+        $subjects = Subjects::findOrFail($id);
         $subjects->delete();
         return response()->json([
             'status' => true,

@@ -52,9 +52,9 @@ class TeacherSubjectsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Teacher_subjects $teacher_subjects)
+    public function show(Teacher_subjects $teacher_subjects , $id)
     {
-        $teacher_subject = Teacher_subjects::findOrFail($teacher_subjects->id);
+        $teacher_subject = Teacher_subjects::findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'Teacher-subject relationship retrieved successfully',
@@ -93,9 +93,9 @@ class TeacherSubjectsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Teacher_subjects $teacher_subjects)
+    public function destroy(Teacher_subjects $teacher_subjects , $id)
     {
-        $teacher_subject = Teacher_subjects::findOrFail($teacher_subjects->id);
+        $teacher_subject = Teacher_subjects::findOrFail($id);
         $teacher_subject->delete();
         return response()->json([
             'status' => true,

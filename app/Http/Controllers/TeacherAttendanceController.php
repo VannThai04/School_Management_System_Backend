@@ -53,9 +53,9 @@ class TeacherAttendanceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Teacher_attendance $teacher_attendance)
+    public function show(Teacher_attendance $teacher_attendance , $id)
     {
-        $Teacher_attendance = Teacher_attendance::findOrFail($teacher_attendance->id);
+        $Teacher_attendance = Teacher_attendance::findOrFail($id);
         return response()->json([
             'status' => true,
             'data' => $Teacher_attendance
@@ -65,7 +65,7 @@ class TeacherAttendanceController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Teacher_attendance $teacher_attendance)
+    public function edit(Teacher_attendance $teacher_attendance , $id)
     {
         //
     }
@@ -100,9 +100,9 @@ class TeacherAttendanceController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Teacher_attendance $teacher_attendance)
+    public function destroy(Teacher_attendance $teacher_attendance , $id)
     {
-        $teacher_attendance = Teacher_attendance::findOrFail($teacher_attendance->id);
+        $teacher_attendance = Teacher_attendance::findOrFail($id);
         $teacher_attendance->delete();
         return response()->json([
             'status' => true,

@@ -54,9 +54,9 @@ class StudentAttendanceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Student_attendance $student_attendance)
+    public function show(Student_attendance $student_attendance , $id)
     {
-        $attendance = Student_attendance::findOrFail($student_attendance->id);
+        $attendance = Student_attendance::findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'Attendance retrieved successfully',
@@ -97,9 +97,9 @@ class StudentAttendanceController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Student_attendance $student_attendance)
+    public function destroy(Student_attendance $student_attendance , $id)
     {
-        $student_attendance = Student_attendance::findOrFail($student_attendance->id);
+        $student_attendance = Student_attendance::findOrFail($id);
         $student_attendance->delete();
         return response()->json([
             'status' => true,

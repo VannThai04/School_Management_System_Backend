@@ -118,9 +118,9 @@ class SectionsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Sections $sections)
+    public function destroy(Sections $sections , $id)
     {
-        $section = Sections::find($sections->id);
+        $section = Sections::find($id);
         if(!$section){
             return response()->json([
                 'status' => false,

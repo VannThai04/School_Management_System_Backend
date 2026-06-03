@@ -44,11 +44,11 @@ Route::controller(SectionsController::class)->group(function(){
 
 // 4. teacher
 Route::controller(TeachersController::class)->group(function(){
-    Route::get('/teacher' , 'index')->name('teacher.index');
-    Route::get('/teacher/{id}' , 'show')->name('teacher.show');
-    Route::post('/teacher' , 'store')->name('teacher.store');
-    Route::put('/teacher/{id}' , 'update')->name('teacher.update');
-    Route::delete('/teacher/{id}' , 'destroy')->name('teacher.destroy');
+    Route::get('/teachers' , 'index')->name('teacher.index');
+    Route::get('/teachers/{id}' , 'show')->name('teacher.show');
+    Route::post('/teachers' , 'store')->name('teacher.store');
+    Route::put('/teachers/{id}' , 'update')->name('teacher.update');
+    Route::delete('/teachers/{id}' , 'destroy')->name('teacher.destroy');
 });
 
 // 5. student

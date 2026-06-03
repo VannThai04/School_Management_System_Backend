@@ -62,9 +62,9 @@ class StudentsController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Students $students)
+    public function show(Students $students , $id)
     {
-        $students = Students::find($students->id);
+        $students = Students::findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'Student retrieved successfully',
@@ -75,7 +75,7 @@ class StudentsController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Students $students)
+    public function edit(Students $students , $id)
     {
         //
     }
@@ -83,7 +83,7 @@ class StudentsController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Students $students)
+    public function update(Request $request, Students $students , $id)
     {
         $validate = Validator::make($request->all() , [
             'user_id' => 'required|exists:users,id',
@@ -99,7 +99,7 @@ class StudentsController extends Controller
             'parent_phone' => 'required|string|max:50',
             'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-        $students = Students::findOrFail($students->id);
+        $students = Students::findOrFail($id);
         if($validate->fails()){
             return response()->json($validate->errors(),400);                 
     }
@@ -114,9 +114,9 @@ class StudentsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Students $students)
+    public function destroy(Students $students , $id)
     {
-        $students = Students::findOrFail($students->id);
+        $students = Students::findOrFail($id);
         $students->delete();
         return response()->json([
             'status' => true,

@@ -53,9 +53,9 @@ class TeacherClassesController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Teacher_classes $teacher_classes)
+    public function show(Teacher_classes $teacher_classes ,$id)
     {
-        $teacher_class = Teacher_classes::findOrFail($teacher_classes->id);
+        $teacher_class = Teacher_classes::findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'Teacher-class relationship retrieved successfully',
@@ -95,9 +95,9 @@ class TeacherClassesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Teacher_classes $teacher_classes)
+    public function destroy(Teacher_classes $teacher_classes , $id)
     {
-        $teacher_class = Teacher_classes::findOrFail($teacher_classes->id);
+        $teacher_class = Teacher_classes::findOrFail($id);
         $teacher_class->delete();
         return response()->json([
             'status' => true,

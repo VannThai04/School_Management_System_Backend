@@ -70,9 +70,9 @@ class TeachersController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Teachers $teachers)
+    public function show(Teachers $teachers , $id)
     {
-        $teachers = Teachers::find($teachers->id);
+        $teachers = Teachers::find($id);
         return response()->json([
             'status' => true,
             'message' => 'Teacher retrieved successfully',
@@ -119,9 +119,9 @@ class TeachersController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Teachers $teachers)
+    public function destroy(Teachers $teachers , $id)
     {
-        $teacher = Teachers::findOrFail($teachers->id);
+        $teacher = Teachers::findOrFail($id);
         $teacher->delete();
         return response()->json([
             'status' => true,

@@ -59,9 +59,9 @@ class TeacherSalariesController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Teacher_salaries $teacher_salaries)
+    public function show(Teacher_salaries $teacher_salaries , $id)
     {
-        $teacher_salary = Teacher_salaries::with('teacher')->findOrFail($teacher_salaries->id);
+        $teacher_salary = Teacher_salaries::with('teacher')->findOrFail($id);
         return response()->json([
             'status' => true,
             'message' => 'Teacher salary record retrieved successfully',
@@ -107,9 +107,9 @@ class TeacherSalariesController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Teacher_salaries $teacher_salaries)
+    public function destroy(Teacher_salaries $teacher_salaries , $id)
     {
-        $teacher_salary = Teacher_salaries::findOrFail($teacher_salaries->id);
+        $teacher_salary = Teacher_salaries::findOrFail($id);
         $teacher_salary->delete();
         return response()->json([
             'status' => true,
